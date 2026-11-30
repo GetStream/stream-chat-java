@@ -1691,6 +1691,20 @@ App.getRateLimits().endpoint("QueryChannels").endpoint("SendMessage").request();
 User.export(userId).request();
 ```
 
+**Export users with channel and time filters**
+
+`channelCids` limits the export to those channels (at most 100, not empty). `messagesFrom` is
+inclusive and `messagesTo` is exclusive; reactions are selected by the time they were added.
+When any filter is set, calls are omitted from the export.
+
+```java
+var taskId = ExportUsers.exportUsers(List.of("u1", "u2"))
+        .channelCids(List.of("messaging:held-channel"))
+        .messagesFrom(Date.from(Instant.parse("2026-01-01T00:00:00Z")))
+        .messagesTo(Date.from(Instant.parse("2026-07-01T00:00:00Z")))
+        .request().getTaskId();
+```
+
 **Deactivate user**
 
 ```java
