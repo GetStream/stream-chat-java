@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.54.0](https://github.com/GetStream/stream-chat-java/compare/1.53.0...1.54.0) (2026-11-30)
+
+
+### Features
+
+* add channel and time filters to export users ([#296](https://github.com/GetStream/stream-chat-java/issues/296)) ([c51054f](https://github.com/GetStream/stream-chat-java/commit/c51054f28e7a19054d1e9d255b3a4ba3ccbee497))
+
 ## [1.53.0](https://github.com/GetStream/stream-chat-java/compare/1.52.0...1.53.0) (2026-11-25)
 
 
