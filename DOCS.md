@@ -1705,6 +1705,24 @@ var taskId = ExportUsers.exportUsers(List.of("u1", "u2"))
         .request().getTaskId();
 ```
 
+**Export sent and received messages, with IDs redacted**
+
+`direction("sent_and_received")` also exports each of the user's channels, followed by the
+messages other users sent there in the message window. `redactIds(true)` replaces other users'
+IDs and channel IDs with placeholders derived from `redactSalt`; the exported user's own ID is
+kept. Both require exactly one user ID. `excludeSoftDeletedMessages` and
+`excludeSoftDeletedChannels` leave soft-deleted data out (both default to false).
+
+```java
+var taskId = ExportUsers.exportUsers(List.of("u1"))
+        .direction("sent_and_received")
+        .redactIds(true)
+        .redactSalt("my-secret-salt")
+        .excludeSoftDeletedMessages(false)
+        .excludeSoftDeletedChannels(false)
+        .request().getTaskId();
+```
+
 **Deactivate user**
 
 ```java
