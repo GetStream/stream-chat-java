@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.55.0](https://github.com/GetStream/stream-chat-java/compare/1.54.0...1.55.0) (2026-12-01)
+
+
+### Features
+
+* add redaction, direction and soft-delete exclusions to export users ([#298](https://github.com/GetStream/stream-chat-java/issues/298)) ([b8395b5](https://github.com/GetStream/stream-chat-java/commit/b8395b59d23ad92468237fad2304c0eaa9978997))
+
 ## [1.54.0](https://github.com/GetStream/stream-chat-java/compare/1.53.0...1.54.0) (2026-11-30)
 
 
