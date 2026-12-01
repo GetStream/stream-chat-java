@@ -59,6 +59,53 @@ public class ExportUsers {
     @JsonInclude(Include.NON_NULL)
     private Date messagesTo;
 
+    /**
+     * Replace other users' IDs and channel IDs in the export file with deterministic placeholders
+     * (user-&lt;hash&gt;, conversation-&lt;hash&gt;) derived from redactSalt. The exported user's
+     * own ID is kept. Requires redactSalt and exactly one entry in userIds.
+     */
+    @Nullable
+    @JsonProperty("redact_ids")
+    @JsonInclude(Include.NON_NULL)
+    private Boolean redactIds;
+
+    /**
+     * Secret used to derive the redaction placeholders (at most 255 characters). Required with
+     * redactIds and rejected without it.
+     */
+    @Nullable
+    @JsonProperty("redact_salt")
+    @JsonInclude(Include.NON_NULL)
+    private String redactSalt;
+
+    /**
+     * Which messages to export: "sent" (the default) or "sent_and_received". "sent_and_received"
+     * also exports each of the user's channels, followed by the messages other users sent there in
+     * the message window. It requires exactly one entry in userIds.
+     */
+    @Nullable
+    @JsonProperty("direction")
+    @JsonInclude(Include.NON_NULL)
+    private String direction;
+
+    /**
+     * Leave soft-deleted messages out of the export, in both directions, the user's own messages
+     * included. Defaults to false.
+     */
+    @Nullable
+    @JsonProperty("exclude_soft_deleted_messages")
+    @JsonInclude(Include.NON_NULL)
+    private Boolean excludeSoftDeletedMessages;
+
+    /**
+     * Leave soft-deleted channels out of the export, in both directions. Defaults to false. Note
+     * that the channel export API uses include_soft_deleted_channels, with the opposite default.
+     */
+    @Nullable
+    @JsonProperty("exclude_soft_deleted_channels")
+    @JsonInclude(Include.NON_NULL)
+    private Boolean excludeSoftDeletedChannels;
+
     public static class ExportUsersRequest extends StreamRequest<ExportUsers.ExportUsersResponse> {
       @Override
       protected Call<ExportUsers.ExportUsersResponse> generateCall(Client client) {

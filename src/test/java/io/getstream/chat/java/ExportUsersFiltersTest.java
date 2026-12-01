@@ -52,6 +52,25 @@ public class ExportUsersFiltersTest {
     Assertions.assertTrue(json.contains("\"messages_to\":\"2026-07-01T00:00:00.000+00:00\""), json);
   }
 
+  @DisplayName("Export users sends redaction, direction and soft-delete exclusions when set")
+  @Test
+  void whenRedactionAndDirectionSet_thenBodyCarriesThem() throws Exception {
+    String json =
+        body(
+            ExportUsers.exportUsers(Arrays.asList("user-1"))
+                .redactIds(true)
+                .redactSalt("salt-1")
+                .direction("sent_and_received")
+                .excludeSoftDeletedMessages(true)
+                .excludeSoftDeletedChannels(false));
+
+    Assertions.assertTrue(json.contains("\"redact_ids\":true"), json);
+    Assertions.assertTrue(json.contains("\"redact_salt\":\"salt-1\""), json);
+    Assertions.assertTrue(json.contains("\"direction\":\"sent_and_received\""), json);
+    Assertions.assertTrue(json.contains("\"exclude_soft_deleted_messages\":true"), json);
+    Assertions.assertTrue(json.contains("\"exclude_soft_deleted_channels\":false"), json);
+  }
+
   @DisplayName("Export users omits the filters when unset")
   @Test
   void whenFiltersUnset_thenBodyOmitsThem() throws Exception {
