@@ -1595,6 +1595,10 @@ public class User {
       @NotNull String userId,
       @Nullable Date expiresAt,
       @Nullable Date issuedAt) {
+    // A token whose user_id is missing or empty is not a user token.
+    if (userId == null || userId.isBlank()) {
+      throw new IllegalArgumentException("userId is required");
+    }
     var signingKey = Keys.hmacShaKeyFor(apiSecret.getBytes(StandardCharsets.UTF_8));
 
     if (issuedAt == null) {
