@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.55.1](https://github.com/GetStream/stream-chat-java/compare/1.55.0...1.55.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* refuse an empty user id when creating a user token ([#300](https://github.com/GetStream/stream-chat-java/issues/300)) ([9574612](https://github.com/GetStream/stream-chat-java/commit/95746123163979d5bba38a15e8e032ed609666d3))
+
 ## [1.55.0](https://github.com/GetStream/stream-chat-java/compare/1.54.0...1.55.0) (2026-12-01)
 
 
